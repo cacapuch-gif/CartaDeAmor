@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Carta 1v</title>
+</head>
+<body>
+    <h1>Para Ti Mi Amor! ❤️</h1>
+    <div class="contenedor">
+        <div class="envoltura-sobre">
+            <div class="sobre">
+                <div class="carta">
+                    <div class="contenido">
+                        <strong>Para el amor de mi vida:</strong>
+                        <p>
+                        
+Te escribo esta carta mi amor,para alegrar tu hermoso dia porque se 
+todo lo que debes estar pasando y ahora que estas enfermita, quisiera alegrar tu noche amor . Mi labor siempre será ser el motivo de tu felicidad, llenarte de mucho amor,siempre a pesar de todo mi amor siempre voy a querer sacarte una sonrisa, porque el solo hecho de pensar que estas triste amor yo me siento muy triste amor.Amor yo te puedo dedicar amor mio una película que se llama El libro de la vida,mi forma de amarte seria como la de Manolo,porque te esperaría siempre sin importar el tiempo y la distancia, porque mi amor es sincero, y asi como Manolo moriría por ti y reviviría por ti, porque yo soy capaz de dar todo por ti mi amor, todo para que seas feliz mi amor te lo mereces por ser la gran mujer que eres, por darme mucho amor y hacerme muy feliz, te amo .Amor puedes darle play a la música, escucha la música que Manolo le dedicó a su amada,esa es para ti mi amor.
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="corazon"></div>
+            <div class="solapa-derecha"></div>
+            <div class="solapa-izquierda"></div>
+        </div>
+    </div>
+    <!-- <script src="script_v2.js"></script> -->
+     <script src="script_v2.js"></script>
+
+             <!-- ================== MÚSICA ================== -->
+
+<audio id="bgMusic" loop>
+    <source src="si.mp3" type="audio/mpeg">
+</audio>
+<!-- ===== LETRA DE LA CANCIÓN ===== -->
+<div id="lyricsBox">
+    <div id="lyricsText"></div>
+</div>
+
+
+
+<button id="musicBtn">▶ Música</button>
+
+<style>
+#musicBtn {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    z-index: 9999;
+    background: rgba(255, 42, 109, 0.85);
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 42, 109, 0.8);
+}
+/* ===== LETRA SINCRONIZADA ===== */
+#lyricsBox {
+    position: fixed;
+    bottom: 120px;
+    width: 100%;
+    text-align: center;
+    z-index: 50; /* por encima del canvas */
+    pointer-events: none;
+}
+
+#lyricsText {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.3rem;
+    color: white;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+}
+
+</style>
+
+<script>
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+/* ===== LETRA SINCRONIZADA ===== */
+const lyrics = [
+  
+  { time: 24, text: "Te amo y más de lo que puedes imaginar" },
+  { time: 31, text: "Te amo además como nunca nadie jamás lo hará" },
+  { time: 38, text: "En esta canción, va mi corazón" },
+  { time: 44, text: "Amor más que amor es el nuestro y te lo vengo a dar" },
+
+  { time: 52, text: "Te miro y más... y más y más te quiero mirar" },
+  { time: 59, text: "Te amo y sabrás puro sentimiento y no hay nada más" },
+  { time: 66, text: "Y sueño llegar, a tu alma tocar" },
+  { time: 73, text: "Amor más que amor es el nuestro y te lo vengo a dar" },
+
+  { time: 80, text: "Ruego a Dios tenerte a mi lado-Y entonces poderte abrazar" },
+  { time: 94, text: "Si no estás aquí, algo falta-Yo por ti pelearé hasta el final" },
+
+  { time: 121, text: "Y sueño llegar, a tu alma tocar" },
+  { time: 128, text: "Amor más que amor es el nuestro y te lo vengo a dar" },
+
+  { time: 135, text: "Te amo y ¡más!" },
+  { time: 142, text: "Te amo y sabrás que nadie como yo te amará"},
+
+  { time: 149, text: "En esta canción, yo veo quien soy" },
+  { time: 156, text: "Amor más que amor es el mío y lo siento-Amor más que amor es el tuyo y presiento" },
+  { time: 163, text: "Amor más que amor es el nuestro-Si tú me lo das " },
+
+
+];
+
+
+const lyricsText = document.getElementById("lyricsText");
+let lyricIndex = 0;
+
+music.addEventListener("timeupdate", () => {
+    if (
+        lyricIndex < lyrics.length &&
+        music.currentTime >= lyrics[lyricIndex].time
+    ) {
+        lyricsText.textContent = lyrics[lyricIndex].text;
+        lyricIndex++;
+    }
+});
+
+music.addEventListener("play", () => {
+    lyricIndex = 0;
+    lyricsText.textContent = "";
+});
+
+let playing = false;
+
+musicBtn.onclick = () => {
+    if (!playing) {
+        music.play();
+        musicBtn.textContent = "⏸ Pausar";
+    } else {
+        music.pause();
+        musicBtn.textContent = "▶ Música";
+    }
+    playing = !playing;
+};
+</script>
+
+<!-- ================ FIN MÚSICA ================ -->
+
+</body>
+</html>
